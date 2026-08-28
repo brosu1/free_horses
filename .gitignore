@@ -1,0 +1,34 @@
+# kbuild artifacts
+*.o
+*.o.*
+*.ko
+*.ko.*
+*.mod
+*.mod.c
+*.mod.o
+*.su
+*.dwo
+*.gcno
+.*.cmd
+.tmp_versions/
+modules.order
+Module.symvers
+Module.markers
+
+# nix
+result
+result-*
+.direnv/
+
+# tooling
+compile_commands.json
+.cache/
+tags
+TAGS
+cscope.*
+
+# editors
+*.swp
+*~
+.vscode/
+.idea/
