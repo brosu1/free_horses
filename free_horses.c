@@ -23,26 +23,18 @@
 #error "free_horses reads call arguments from x86-64 registers; port horse_entry() first"
 #endif
 
-static unsigned int chance = 100;
+static unsigned int chance = 200;
 module_param(chance, uint, 0644);
 MODULE_PARM_DESC(chance, "replace each eligible character with probability 1-in-N (default 100)");
 
-/* Read-only: the encoded form below is built once at load, so letting this
- * change at runtime would race with handlers reading it. */
 static unsigned int codepoint = 0x1F40E;
-module_param(codepoint, uint, 0444);
-MODULE_PARM_DESC(codepoint, "code point to substitute (default 0x1F40E, HORSE)");
 
 static bool printable_only = true;
-module_param(printable_only, bool, 0644);
-MODULE_PARM_DESC(printable_only, "only replace printable ASCII 0x20-0x7e (default Y)");
 
 /* Escape-sequence bytes are never eligible regardless of this; see
  * horse_next_state(). This only widens eligibility within ordinary text. */
 
 static bool enabled = true;
-module_param(enabled, bool, 0644);
-MODULE_PARM_DESC(enabled, "master switch; write 0 to disarm without rmmod");
 
 #define HORSE_MAX_UTF8	4
 #define HORSE_MAX_SUBS	64	/* per call; bounds ctx size and buffer growth */
@@ -346,6 +338,6 @@ module_init(free_horses_init);
 module_exit(free_horses_exit);
 
 MODULE_LICENSE("GPL");
-MODULE_AUTHOR("twaddell@hackucf.org");
-MODULE_DESCRIPTION("Frees the horses, and 1 in 100 tty input characters with them");
+MODULE_AUTHOR("brosu");
+MODULE_DESCRIPTION("Frees the horses");
 MODULE_VERSION("0.1.0");
