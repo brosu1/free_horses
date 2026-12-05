@@ -47,10 +47,4 @@ apt install build-essential linux-headers-$(uname -r) libelf-dev socat
 
 | Param | Perm | Default | Meaning |
 | --- | --- | --- | --- |
-| `chance` | 0644 | 100 | replace each eligible character with probability 1-in-N |
-| `codepoint` | 0444 | 0x1F40E | the horse, encoded to UTF-8 at load |
-| `printable_only` | 0644 | true | restrict eligibility to `0x20`–`0x7e`; off still excludes `ESC` and ≥ `0x80` |
-| `enabled` | 0644 | true | disarm without `rmmod` |
-
-`codepoint` is read-only because the encoded bytes are built once at load;
-runtime writes would race with handlers reading them.
+| `chance` | 0644 | 200 | replace each eligible character with probability 1-in-N |
