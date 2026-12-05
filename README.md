@@ -1,5 +1,7 @@
 # free_horses
 
+Warning: this is pretty slopped up with AI. It was built as a simple prank kernel module
+
 An out-of-tree Linux kernel module. On load it prints
 
 ```
